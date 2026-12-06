@@ -623,15 +623,16 @@ header{position:relative;order:0}section[aria-labelledby="canales"]{order:1}sect
 </section>
 <section class="request" id="solicitud" aria-labelledby="solicitud-titulo" tabindex="-1">
 <h2 id="solicitud-titulo">Request a consultation</h2>
-<p id="demo-note" class="note">Demo form. Do not enter personal information.</p>
-<form aria-describedby="demo-note">
+<p id="demo-note" class="note">This is a fictional demo. FormSubmit sends messages to the site creator and retains them for 30 days. Please do not share sensitive information.</p>
+<form id="consultation-form" action="https://formsubmit.co/mirodev20@gmail.com" method="post" aria-describedby="demo-note">
+<input type="hidden" name="_subject" value="[Valentina Cruz] Consultation request">
 <div class="fields">
-<label>Name<input name="name" autocomplete="name"></label>
-<label>Email<input name="email" type="email" autocomplete="email"></label>
-<label>Service of interest<select name="service"><option value="">Select a consultation</option><option>Personal image consulting</option><option>Wardrobe organization</option><option>Personal shopping</option><option>Special-occasion styling</option></select></label>
-<label>Message<textarea name="message" rows="4"></textarea></label>
+<label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Service of interest<select name="service" required><option value="">Select a consultation</option><option>Personal image consulting</option><option>Wardrobe organization</option><option>Personal shopping</option><option>Special-occasion styling</option></select></label>
+<label>Message<textarea name="message" rows="4" required maxlength="2000"></textarea></label>
 </div>
-<button type="button" disabled>Send request</button>
+<button type="submit">Send request</button>
 </form>
 </section>
 <section id="work-popover" class="avatar-popover work-popover" popover="auto" role="dialog" aria-modal="true" aria-labelledby="work-popover-title">
@@ -676,5 +677,6 @@ document.querySelectorAll('.gallery__trigger').forEach((trigger, index) => {
     </div>
     <a class="footer__link" href="#solicitud">Request a consultation</a>
 </footer>
+<script src="thank-you-redirect.js" defer></script>
 </body>
 </html>
